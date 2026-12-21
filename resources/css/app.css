@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+    --color-cream: #faf6f1;
+    --color-sand: #efe6da;
+    --color-nude: #d9c7b0;
+    --color-ink: #2b2b2b;
+    --color-moss: #34443b;
+    --color-gold: #b08d57;
+    --color-gold-dark: #8f7142;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-cream font-sans text-ink antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-serif;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium tracking-wide transition;
+    }
+
+    .btn-primary {
+        @apply bg-moss text-cream hover:bg-gold;
+    }
+
+    .btn-outline {
+        @apply border border-moss text-moss hover:bg-moss hover:text-cream;
+    }
+
+    .field {
+        @apply w-full rounded-xl border border-nude bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30;
+    }
+
+    .prose-content p {
+        @apply mb-3 leading-relaxed;
+    }
+
+    .prose-content ul {
+        @apply mb-3 list-disc pl-5;
+    }
+}
