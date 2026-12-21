@@ -1,8 +1,8 @@
 @php($categories = \App\Models\Category::published()->get(['id', 'title']))
 <section id="booking" class="mx-auto max-w-3xl scroll-mt-24 px-4 sm:px-6">
     <div class="rounded-3xl bg-sand p-8 sm:p-12">
-        <h2 class="text-center text-3xl">Записаться на консультацию</h2>
-        <p class="mt-2 text-center text-sm text-ink/70">Оставьте номер — я перезвоню и подберу удобное время.</p>
+        <h2 class="text-center text-3xl">{{ $site->booking_title }}</h2>
+        <p class="mt-2 text-center text-sm text-ink/70">{{ $site->booking_text }}</p>
 
         @if (session('booking_sent'))
             <p class="mt-8 rounded-xl bg-white p-4 text-center text-moss" role="status">Спасибо! Заявка отправлена, я скоро с вами свяжусь.</p>

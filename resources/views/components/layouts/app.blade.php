@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? config('site.name') }}</title>
-    <meta name="description" content="{{ $description ?? 'Косметолог в Москве: инъекционные процедуры, пилинги, чистки, лазер. Бесплатная консультация.' }}">
+    <title>{{ $title ?? $site->site_name }}</title>
+    <meta name="description" content="{{ $description ?? $site->meta_description }}">
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $title ?? config('site.name') }}">
-    <meta property="og:description" content="{{ $description ?? '' }}">
-    <meta property="og:image" content="{{ $ogImage ?? asset('images/main/main_photo.jpg') }}">
+    <meta property="og:title" content="{{ $title ?? $site->site_name }}">
+    <meta property="og:description" content="{{ $description ?? $site->meta_description }}">
+    <meta property="og:image" content="{{ $ogImage ?? $site->hero_image_url }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="yandex-verification" content="e542877134ddba95">
     <meta name="google-site-verification" content="XTEITQiJ-HPaTbMPzirETCp-iahQktdxY5tyIqpEdTk">
@@ -22,12 +22,12 @@
     {!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'BeautySalon',
-        'name' => config('site.name'),
-        'telephone' => config('site.phone'),
+        'name' => $site->site_name,
+        'telephone' => $site->phone,
         'url' => url('/'),
-        'image' => asset('images/main/main_photo.jpg'),
-        'sameAs' => [config('site.instagram')],
-        'address' => collect(config('site.locations'))->map(fn ($l) => [
+        'image' => $site->hero_image_url,
+        'sameAs' => array_filter([$site->instagram]),
+        'address' => collect($site->locations ?? [])->map(fn ($l) => [
             '@type' => 'PostalAddress', 'streetAddress' => $l['address'], 'addressLocality' => 'Москва', 'addressCountry' => 'RU',
         ])->all(),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}
@@ -43,9 +43,11 @@
     <a id="to-top" href="#" title="Наверх" aria-label="Наверх"
        class="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full bg-gold text-cream shadow-lg transition hover:bg-gold-dark md:flex">&uarr;</a>
 
-    <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px bg-nude md:hidden">
-        <a href="tel:{{ config('site.phone') }}" class="bg-moss py-3 text-center text-sm font-medium text-cream">Позвонить</a>
-        <a href="{{ config('site.whatsapp') }}" class="bg-gold py-3 text-center text-sm font-medium text-cream">WhatsApp</a>
+    <div class="fixed inset-x-0 bottom-0 z-40 grid grid-flow-col auto-cols-fr gap-px bg-nude md:hidden">
+        <a href="tel:{{ $site->phone }}" class="bg-moss py-3 text-center text-sm font-medium text-cream">Позвонить</a>
+        @if ($site->whatsapp)
+            <a href="{{ $site->whatsapp }}" class="bg-gold py-3 text-center text-sm font-medium text-cream">WhatsApp</a>
+        @endif
     </div>
 </body>
 </html>

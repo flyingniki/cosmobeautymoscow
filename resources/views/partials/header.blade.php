@@ -2,7 +2,9 @@
 <header class="sticky top-0 z-50 border-b border-nude/60 bg-cream/90 backdrop-blur">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <a href="{{ route('home') }}" class="flex items-center gap-3">
-            <img src="{{ asset('images/main/nav_photo.jpg') }}" alt="Косметолог Эльза" width="48" height="48" class="h-12 w-12 rounded-full object-cover">
+            @if ($site->logo_url)
+                <img src="{{ $site->logo_url }}" alt="{{ $site->site_name }}" width="48" height="48" class="h-12 w-12 rounded-full object-cover">
+            @endif
             <span class="font-serif text-lg leading-tight">Эльза<br><span class="text-xs font-sans uppercase tracking-[0.2em] text-gold">косметолог</span></span>
         </a>
 
@@ -23,7 +25,7 @@
         </nav>
 
         <div class="hidden items-center gap-4 lg:flex">
-            <a href="tel:{{ config('site.phone') }}" class="text-sm font-medium">{{ config('site.phone_display') }}</a>
+            <a href="tel:{{ $site->phone }}" class="text-sm font-medium">{{ $site->phone_display }}</a>
             <a href="{{ route('home') }}#booking" class="btn btn-primary">Записаться</a>
         </div>
 

@@ -6,13 +6,13 @@
         <h1 class="text-center text-4xl sm:text-5xl">Контакты</h1>
 
         <div class="mt-10 flex flex-wrap justify-center gap-4 text-sm">
-            <a href="tel:{{ config('site.phone') }}" class="btn btn-primary">{{ config('site.phone_display') }}</a>
-            <a href="{{ config('site.whatsapp') }}" class="btn btn-outline">WhatsApp</a>
-            <a href="{{ config('site.instagram') }}" rel="noopener" class="btn btn-outline">Instagram {{ config('site.instagram_handle') }}</a>
+            <a href="tel:{{ $site->phone }}" class="btn btn-primary">{{ $site->phone_display }}</a>
+            @if ($site->whatsapp)<a href="{{ $site->whatsapp }}" class="btn btn-outline">WhatsApp</a>@endif
+            @if ($site->instagram)<a href="{{ $site->instagram }}" rel="noopener" class="btn btn-outline">Instagram {{ $site->instagram_handle }}</a>@endif
         </div>
 
         <div class="mt-12 grid gap-8 md:grid-cols-2">
-            @foreach (config('site.locations') as $location)
+            @foreach ($site->locations ?? [] as $location)
                 <div class="overflow-hidden rounded-3xl bg-sand">
                     <iframe src="{{ $location['map'] }}" title="{{ $location['title'] }}" loading="lazy" class="h-72 w-full border-0" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
                     <div class="p-6">

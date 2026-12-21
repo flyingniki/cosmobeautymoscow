@@ -1,8 +1,8 @@
 <footer class="mt-24 bg-moss pb-20 text-cream/90 md:pb-0">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
-            <p class="font-serif text-2xl text-cream">Эльза Эдуардовна</p>
-            <p class="mt-3 text-sm text-cream/70">Косметолог. Инъекционные процедуры, пилинги, чистки, лазер. Бесплатная консультация в день процедуры.</p>
+            <p class="font-serif text-2xl text-cream">{{ $site->site_name }}</p>
+            <p class="mt-3 text-sm text-cream/70">{{ $site->footer_text }}</p>
         </div>
         <div class="text-sm">
             <p class="mb-3 text-xs uppercase tracking-widest text-gold">Навигация</p>
@@ -15,9 +15,9 @@
         <div class="text-sm">
             <p class="mb-3 text-xs uppercase tracking-widest text-gold">Связаться</p>
             <ul class="space-y-2">
-                <li><a href="tel:{{ config('site.phone') }}" class="hover:text-gold">{{ config('site.phone_display') }}</a></li>
-                <li><a href="{{ config('site.whatsapp') }}" class="hover:text-gold">WhatsApp</a></li>
-                <li><a href="{{ config('site.instagram') }}" class="hover:text-gold" rel="noopener">Instagram {{ config('site.instagram_handle') }}</a></li>
+                <li><a href="tel:{{ $site->phone }}" class="hover:text-gold">{{ $site->phone_display }}</a></li>
+                @if ($site->whatsapp)<li><a href="{{ $site->whatsapp }}" class="hover:text-gold">WhatsApp</a></li>@endif
+                @if ($site->instagram)<li><a href="{{ $site->instagram }}" class="hover:text-gold" rel="noopener">Instagram {{ $site->instagram_handle }}</a></li>@endif
             </ul>
         </div>
     </div>

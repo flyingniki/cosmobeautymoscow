@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\SiteSettings;
 use App\Models\Booking;
 use App\Models\Category;
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class SiteTest extends TestCase
@@ -53,5 +56,18 @@ class SiteTest extends TestCase
     public function test_admin_requires_login(): void
     {
         $this->get('/admin')->assertRedirect('/admin/login');
+    }
+
+    public function test_admin_can_edit_site_settings(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Livewire::test(SiteSettings::class)
+            ->fillForm(['phone_display' => '+7 900 111 22 33', 'hero_title' => "Новый\nзаголовок"])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->get('/')->assertSee('+7 900 111 22 33')->assertSee('Новый')->assertSee('заголовок');
+        $this->get('/contacts')->assertSee('+7 900 111 22 33');
     }
 }

@@ -1,28 +1,30 @@
 <x-layouts.app
     title="Косметолог в Москве: процедуры для лица и тела на Кантемировской и Юго-Западной"
-    description="Индивидуальный подход к каждому клиенту. Бесплатная консультация. Большой опыт работы.">
+    :description="$site->meta_description">
 
     <section class="mx-auto grid max-w-7xl items-center gap-10 overflow-x-clip px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-20">
         <div>
-            <p class="text-xs uppercase tracking-[0.3em] text-gold">Косметология · Москва</p>
-            <h1 class="mt-4 text-4xl leading-tight sm:text-5xl lg:text-6xl">Косметолог<br>Эльза Эдуардовна</h1>
-            <p class="mt-6 max-w-md text-lg text-ink/70">Опыт работы 10 лет. Инъекционные процедуры, пилинги, чистки, лазер.</p>
+            <p class="text-xs uppercase tracking-[0.3em] text-gold">{{ $site->hero_eyebrow }}</p>
+            <h1 class="mt-4 text-4xl leading-tight sm:text-5xl lg:text-6xl">{!! nl2br(e($site->hero_title)) !!}</h1>
+            <p class="mt-6 max-w-md text-lg text-ink/70">{{ $site->hero_text }}</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="#booking" class="btn btn-primary">Записаться</a>
                 <a href="{{ route('price') }}" class="btn btn-outline">Цены</a>
             </div>
         </div>
-        <div class="relative">
-            <div class="absolute -inset-3 -z-10 rotate-2 rounded-[2.5rem] bg-nude/50"></div>
-            <img src="{{ asset('images/main/main_photo.jpg') }}" alt="Косметолог Эльза Эдуардовна" width="800" height="900"
-                 class="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl">
-        </div>
+        @if ($site->hero_image_url)
+            <div class="relative">
+                <div class="absolute -inset-3 -z-10 rotate-2 rounded-[2.5rem] bg-nude/50"></div>
+                <img src="{{ $site->hero_image_url }}" alt="{{ $site->site_name }}" width="800" height="900"
+                     class="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl">
+            </div>
+        @endif
     </section>
 
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div class="mx-auto max-w-2xl text-center">
-            <h2 class="text-3xl sm:text-4xl">Процедуры</h2>
-            <p class="mt-4 text-ink/70">Я использую только качественные препараты известных производителей. Можно сделать отдельные процедуры или комплексную коррекцию лица и, если необходимо, тела.</p>
+            <h2 class="text-3xl sm:text-4xl">{{ $site->procedures_title }}</h2>
+            <p class="mt-4 text-ink/70">{{ $site->procedures_text }}</p>
         </div>
 
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -43,17 +45,13 @@
 
     <section class="my-16 bg-sand py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 class="text-center text-3xl sm:text-4xl">Преимущества</h2>
+            <h2 class="text-center text-3xl sm:text-4xl">{{ $site->advantages_title }}</h2>
             <div class="mt-12 grid gap-8 md:grid-cols-3">
-                @foreach ([
-                    ['Я люблю свою работу', 'Продолжаю развиваться и учиться. Мне приятно, когда клиенты довольны результатом. Мне нравится делать людей счастливыми.'],
-                    ['Контроль качества препаратов', 'Использую только сертифицированные препараты проверенных крупных производителей. Новинки тестирую на себе, прежде чем предложить вам.'],
-                    ['Бесплатная консультация', 'В день процедуры вы можете получить бесплатную консультацию и грамотный домашний уход для здоровья вашей кожи.'],
-                ] as $i => [$title, $text])
+                @foreach ($site->advantages ?? [] as $i => $advantage)
                     <div class="rounded-3xl bg-cream p-8">
                         <span class="font-serif text-4xl text-gold">0{{ $i + 1 }}</span>
-                        <h3 class="mt-4 text-xl">{{ $title }}</h3>
-                        <p class="mt-3 text-sm leading-relaxed text-ink/70">{{ $text }}</p>
+                        <h3 class="mt-4 text-xl">{{ $advantage['title'] }}</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-ink/70">{{ $advantage['text'] }}</p>
                     </div>
                 @endforeach
             </div>

@@ -1,22 +1,42 @@
 <?php
 
+// Default values for the "Настройки сайта" page in the admin. Used only when the settings row is first created.
 return [
-    'name' => 'Косметолог Эльза Эдуардовна',
-    'phone' => '+79153401720',
-    'phone_display' => '+7 915 340 17 20',
-    'whatsapp' => 'https://wa.me/79153401720',
-    'instagram' => 'https://www.instagram.com/elza.cosmetolog/',
-    'instagram_handle' => '@elza.cosmetolog',
-    'locations' => [
-        [
-            'title' => 'Кантемировская',
-            'address' => 'Москва, Кантемировская улица, 31 корпус 3',
-            'map' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2252.137617978416!2d37.660714415960776!3d55.63442000858355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x414ab3af8110276f%3A0xd3f33c482a345a67!2z0JrQsNC90YLQtdC80LjRgNC-0LLRgdC60LDRjyDRg9C7LiwgMzEg0LrQvtGA0L_Rg9GBIDMsINCc0L7RgdC60LLQsCwgMTE1NDc3!5e0!3m2!1sru!2sru!4v1645394365789!5m2!1sru!2sru',
+    'defaults' => [
+        'site_name' => 'Косметолог Эльза Эдуардовна',
+        'logo' => 'images/main/nav_photo.jpg',
+        'phone' => '+79153401720',
+        'phone_display' => '+7 915 340 17 20',
+        'whatsapp' => 'https://wa.me/79153401720',
+        'instagram' => 'https://www.instagram.com/elza.cosmetolog/',
+        'instagram_handle' => '@elza.cosmetolog',
+        'meta_description' => 'Косметолог в Москве: инъекционные процедуры, пилинги, чистки, лазер. Бесплатная консультация.',
+        'hero_eyebrow' => 'Косметология · Москва',
+        'hero_title' => "Косметолог\nЭльза Эдуардовна",
+        'hero_text' => 'Опыт работы 10 лет. Инъекционные процедуры, пилинги, чистки, лазер.',
+        'hero_image' => 'images/main/main_photo.jpg',
+        'procedures_title' => 'Процедуры',
+        'procedures_text' => 'Я использую только качественные препараты известных производителей. Можно сделать отдельные процедуры или комплексную коррекцию лица и, если необходимо, тела.',
+        'advantages_title' => 'Преимущества',
+        'advantages' => [
+            ['title' => 'Я люблю свою работу', 'text' => 'Продолжаю развиваться и учиться. Мне приятно, когда клиенты довольны результатом. Мне нравится делать людей счастливыми.'],
+            ['title' => 'Контроль качества препаратов', 'text' => 'Использую только сертифицированные препараты проверенных крупных производителей. Новинки тестирую на себе, прежде чем предложить вам.'],
+            ['title' => 'Бесплатная консультация', 'text' => 'В день процедуры вы можете получить бесплатную консультацию и грамотный домашний уход для здоровья вашей кожи.'],
         ],
-        [
-            'title' => 'Юго-Западная · Art De Vivo',
-            'address' => 'Москва, улица Покрышкина, 8, корпус 2',
-            'map' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2250.3352411547467!2d37.46860391596176!3d55.66577030616842!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54da26f3206cb%3A0x8f5f9c2162741b15!2z0YPQuy4g0J_QvtC60YDRi9GI0LrQuNC90LAsIDgsINCc0L7RgdC60LLQsCwgMTE5NjAy!5e0!3m2!1sru!2sru!4v1645394228788!5m2!1sru!2sru',
+        'booking_title' => 'Записаться на консультацию',
+        'booking_text' => 'Оставьте номер — я перезвоню и подберу удобное время.',
+        'footer_text' => 'Косметолог. Инъекционные процедуры, пилинги, чистки, лазер. Бесплатная консультация в день процедуры.',
+        'locations' => [
+            [
+                'title' => 'Кантемировская',
+                'address' => 'Москва, Кантемировская улица, 31 корпус 3',
+                'map' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2252.137617978416!2d37.660714415960776!3d55.63442000858355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x414ab3af8110276f%3A0xd3f33c482a345a67!2z0JrQsNC90YLQtdC80LjRgNC-0LLRgdC60LDRjyDRg9C7LiwgMzEg0LrQvtGA0L_Rg9GBIDMsINCc0L7RgdC60LLQsCwgMTE1NDc3!5e0!3m2!1sru!2sru!4v1645394365789!5m2!1sru!2sru',
+            ],
+            [
+                'title' => 'Юго-Западная · Art De Vivo',
+                'address' => 'Москва, улица Покрышкина, 8, корпус 2',
+                'map' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2250.3352411547467!2d37.46860391596176!3d55.66577030616842!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54da26f3206cb%3A0x8f5f9c2162741b15!2z0YPQuy4g0J_QvtC60YDRi9GI0LrQuNC90LAsIDgsINCc0L7RgdC60LLQsCwgMTE5NjAy!5e0!3m2!1sru!2sru!4v1645394228788!5m2!1sru!2sru',
+            ],
         ],
     ],
 ];
