@@ -2,7 +2,7 @@
     title="Косметолог в Москве: процедуры для лица и тела на Кантемировской и Юго-Западной"
     description="Индивидуальный подход к каждому клиенту. Бесплатная консультация. Большой опыт работы.">
 
-    <section class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-20">
+    <section class="mx-auto grid max-w-7xl items-center gap-10 overflow-x-clip px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-20">
         <div>
             <p class="text-xs uppercase tracking-[0.3em] text-gold">Косметология · Москва</p>
             <h1 class="mt-4 text-4xl leading-tight sm:text-5xl lg:text-6xl">Косметолог<br>Эльза Эдуардовна</h1>
