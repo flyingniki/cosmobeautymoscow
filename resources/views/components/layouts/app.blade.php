@@ -26,7 +26,7 @@
         'telephone' => $site->phone,
         'url' => url('/'),
         'image' => $site->hero_image_url,
-        'sameAs' => array_filter([$site->instagram]),
+        'sameAs' => array_values(array_filter([$site->telegram, $site->max, $site->instagram])),
         'address' => collect($site->locations ?? [])->map(fn ($l) => [
             '@type' => 'PostalAddress', 'streetAddress' => $l['address'], 'addressLocality' => 'Москва', 'addressCountry' => 'RU',
         ])->all(),
@@ -41,11 +41,15 @@
     @include('partials.footer')
 
     <a id="to-top" href="#" title="Наверх" aria-label="Наверх"
-       class="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full bg-gold text-cream shadow-lg transition hover:bg-gold-dark md:flex">&uarr;</a>
+       class="fixed bottom-20 right-4 z-40 hidden h-11 w-11 items-center justify-center rounded-full bg-gold text-cream shadow-lg transition hover:bg-gold-dark sm:right-6 md:bottom-6">
+        <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+    </a>
 
     <div class="fixed inset-x-0 bottom-0 z-40 grid grid-flow-col auto-cols-fr gap-px bg-nude md:hidden">
         <a href="tel:{{ $site->phone }}" class="bg-moss py-3 text-center text-sm font-medium text-cream">Позвонить</a>
-        @if ($site->whatsapp)
+        @if ($site->telegram)
+            <a href="{{ $site->telegram }}" class="bg-gold py-3 text-center text-sm font-medium text-cream">Telegram</a>
+        @elseif ($site->whatsapp)
             <a href="{{ $site->whatsapp }}" class="bg-gold py-3 text-center text-sm font-medium text-cream">WhatsApp</a>
         @endif
     </div>

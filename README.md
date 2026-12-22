@@ -4,10 +4,12 @@ Laravel 13 + Filament 4 (админка) + Tailwind CSS 4. Старый PHP-са
 
 ## Запуск
 
+Нужны MySQL, PHP 8.3+ с расширением `pdo_mysql`, Composer и Node.js. Создайте пустую базу MySQL и укажите её параметры в `.env`.
+
 ```sh
 composer install && npm install && npm run build
 cp .env.example .env && php artisan key:generate
-touch database/database.sqlite && php artisan migrate --seed   # SQLite по умолчанию; для MySQL задайте DB_* в .env
+php artisan migrate --seed
 php artisan make:filament-user                                  # администратор
 php artisan serve
 ```
@@ -17,6 +19,7 @@ php artisan serve
 
 ## Перенос данных со старого сайта
 
+При первоначальном заполнении пустой базы `db:seed` использует снимок опубликованного сайта из `database/seeders/site-data.json`; существующие каталог и цены не перезаписываются.
 Укажите `LEGACY_DB_*` в `.env` и выполните `php artisan legacy:import` (после `db:seed`).
 
 ## Деплой

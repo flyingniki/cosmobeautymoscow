@@ -21,6 +21,7 @@
 
     body {
         @apply bg-cream font-sans text-ink antialiased;
+        line-height: 1.65;
     }
 
     /* Tailwind 4 resets buttons to the default cursor */
@@ -35,12 +36,19 @@
 
     h1, h2, h3, h4 {
         @apply font-serif;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold-dark);
+        outline-offset: 3px;
     }
 }
 
 @layer components {
     .btn {
-        @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium tracking-wide transition;
+        @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium tracking-wide transition duration-200;
     }
 
     .btn-primary {
@@ -52,14 +60,122 @@
     }
 
     .field {
-        @apply w-full rounded-xl border border-nude bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30;
+        @apply w-full rounded-xl border border-nude/80 bg-white px-4 py-3 text-sm transition placeholder:text-ink/50 focus:border-gold focus:ring-2 focus:ring-gold/30;
+        min-height: 3rem;
+    }
+
+    .prose-content {
+        max-width: 70ch;
+        color: #454942;
+        font-size: 1rem;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
     }
 
     .prose-content p {
-        @apply mb-3 leading-relaxed;
+        margin: 0 0 1.1em;
+    }
+
+    .prose-content > :last-child {
+        margin-bottom: 0;
+    }
+
+    .prose-content h2,
+    .prose-content h3,
+    .prose-content h4,
+    .prose-content h5 {
+        margin: 1.8em 0 0.65em;
+        color: var(--color-moss);
+        font-family: var(--font-sans);
+        font-size: 1.05em;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0;
+    }
+
+    .prose-content h2:first-child,
+    .prose-content h3:first-child,
+    .prose-content h4:first-child,
+    .prose-content h5:first-child {
+        margin-top: 0;
+    }
+
+    .prose-content ul,
+    .prose-content ol {
+        margin: 0 0 1.2em;
+        padding-left: 1.4em;
     }
 
     .prose-content ul {
-        @apply mb-3 list-disc pl-5;
+        list-style: disc;
+    }
+
+    .prose-content ol {
+        list-style: decimal;
+    }
+
+    .prose-content li {
+        padding-left: 0.3em;
+        margin: 0.35em 0;
+    }
+
+    .prose-content li::marker {
+        color: var(--color-gold-dark);
+    }
+
+    .prose-content a {
+        color: var(--color-moss);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .prose-content .prose-label {
+        margin: 1.8em 0 0.6em;
+        color: var(--color-moss);
+        font-weight: 600;
+        line-height: 1.45;
+    }
+
+    .prose-content .prose-label:first-child {
+        margin-top: 0;
+    }
+
+    .prose-content .prose-item {
+        position: relative;
+        margin: 0.4em 0;
+        padding-left: 1.15em;
+    }
+
+    .prose-content .prose-item:not(.prose-item-explicit)::before {
+        position: absolute;
+        top: 0.82em;
+        left: 0.1em;
+        width: 0.32em;
+        height: 0.32em;
+        border-radius: 50%;
+        background: var(--color-gold-dark);
+        content: '';
+    }
+
+    .prose-content .prose-item + :not(.prose-item) {
+        margin-top: 1.4em;
+    }
+
+    @media (min-width: 640px) {
+        .prose-content {
+            font-size: 1.0625rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *, *::before, *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+        }
     }
 }

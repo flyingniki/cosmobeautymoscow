@@ -16,6 +16,8 @@
             <p class="mb-3 text-xs uppercase tracking-widest text-gold">Связаться</p>
             <ul class="space-y-2">
                 <li><a href="tel:{{ $site->phone }}" class="hover:text-gold">{{ $site->phone_display }}</a></li>
+                @if ($site->telegram)<li><a href="{{ $site->telegram }}" class="hover:text-gold" rel="noopener">Telegram</a></li>@endif
+                @if ($site->max)<li><a href="{{ $site->max }}" class="hover:text-gold" rel="noopener">MAX</a></li>@endif
                 @if ($site->whatsapp)<li><a href="{{ $site->whatsapp }}" class="hover:text-gold">WhatsApp</a></li>@endif
                 @if ($site->instagram)<li><a href="{{ $site->instagram }}" class="hover:text-gold" rel="noopener">Instagram {{ $site->instagram_handle }}</a></li>@endif
             </ul>

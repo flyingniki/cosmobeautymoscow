@@ -7,26 +7,26 @@
 2. [Запуск на своём компьютере](#2-запуск-на-своём-компьютере)
 3. [Админка: как наполнить сайт](#3-админка-как-наполнить-сайт)
 4. [Перенос данных со старого сайта](#4-перенос-данных-со-старого-сайта)
-5. [Публикация на хостинг (простой способ, SQLite)](#5-публикация-на-хостинг-простой-способ-sqlite)
-6. [Публикация на хостинг с MySQL (альтернатива)](#6-публикация-на-хостинг-с-mysql-альтернатива)
-7. [Обновление, резервные копии, откат](#7-обновление-резервные-копии-откат)
-8. [Структура проекта и разработка](#8-структура-проекта-и-разработка)
-9. [Частые проблемы](#9-частые-проблемы)
+5. [Публикация на хостинг с MySQL](#5-публикация-на-хостинг-с-mysql)
+6. [Обновление, резервные копии, откат](#6-обновление-резервные-копии-откат)
+7. [Структура проекта и разработка](#7-структура-проекта-и-разработка)
+8. [Частые проблемы](#8-частые-проблемы)
 
 ---
 
 ## 1. Требования
 
-- PHP 8.3+ с расширениями: `intl`, `zip`, `mbstring`, `dom`, `fileinfo`, `curl`, `openssl`, `pdo_sqlite`, `sqlite3` (для MySQL: `pdo_mysql`)
+- PHP 8.3+ с расширениями: `intl`, `zip`, `mbstring`, `dom`, `fileinfo`, `curl`, `openssl`, `pdo_mysql`
+- MySQL
 - Composer 2
 - Node.js 20+ и npm
 
 **Windows:** проще всего поставить [Laravel Herd](https://herd.laravel.com): PHP и Composer с нужными расширениями.
 **macOS:** `brew install php composer node`
-**Ubuntu:** `sudo apt install php-cli php-intl php-zip php-mbstring php-xml php-sqlite3 php-curl composer nodejs npm`
+**Ubuntu:** `sudo apt install php-cli php-intl php-zip php-mbstring php-xml php-mysql php-curl composer nodejs npm`
 
-Проверка: `php -m` (Windows: `php -m | findstr /i "sqlite intl zip"`).
-Если расширения выключены, откройте `php.ini` (путь: `php --ini`) и уберите `;` перед `extension=intl`, `zip`, `pdo_sqlite`, `sqlite3`, `mbstring`, `fileinfo`, `curl`, `openssl`.
+Проверка: `php -m` (Windows: `php -m | findstr /i "pdo_mysql intl zip"`).
+Если расширения выключены, откройте `php.ini` (путь: `php --ini`) и уберите `;` перед `extension=intl`, `zip`, `pdo_mysql`, `mbstring`, `fileinfo`, `curl`, `openssl`.
 
 ## 2. Запуск на своём компьютере
 
@@ -43,10 +43,7 @@ cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .en
 php artisan key:generate
 ```
 
-Создайте пустую базу SQLite:
-
-- macOS/Linux: `touch database/database.sqlite`
-- Windows PowerShell: `New-Item database/database.sqlite`
+Создайте пустую базу MySQL и задайте её параметры `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` в `.env`. Пользователю нужны права на эту базу.
 
 ```sh
 php artisan migrate --seed       # таблицы и начальное содержимое
@@ -84,7 +81,7 @@ php artisan serve
 
 ## 4. Перенос данных со старого сайта
 
-Начальные тексты и цены в seed это заглушки. Два способа получить реальные данные.
+При первом заполнении пустой базы seed использует снимок опубликованных текстов и цен из `database/seeders/site-data.json`. Повторный запуск не перезаписывает существующий каталог и цены. При необходимости данные можно обновить двумя способами.
 
 **Способ 1 (проще): вручную через админку.** Данных немного: 11 разделов и прайс. Старые картинки скопируйте из `legacy/images/` (или с хостинга из `images/`) в `public/images/` с сохранением подпапок.
 
@@ -101,11 +98,11 @@ php artisan serve
 
 Команда заменяет процедуры и цены данными из старых таблиц (`electro`, `mesohead`, `mesobody`, `biorev`, `lpg`, `facemassage`, `faceclean`, `peeling`, `eyebrow`, `laser`, `guinot`, `price`, `price_laser`).
 
-## 5. Публикация на хостинг (простой способ, SQLite)
+## 5. Публикация на хостинг с MySQL
 
-Подходит, если на хостинге нет SSH. Всё готовится на вашем компьютере, на хостинг заливаются готовые файлы по FTP. Старая MySQL-база не затрагивается, так что откат в любой момент.
+Можно подготовить проект на компьютере и загрузить по FTP, если на хостинге нет SSH. Используйте отдельную базу для нового сайта.
 
-**Нужно на хостинге:** PHP 8.3+ с `pdo_sqlite`, `intl`, `zip`, `mbstring` (в панели TimeWeb версия и расширения PHP выбираются в настройках сайта).
+**Нужно на хостинге:** MySQL и PHP 8.3+ с `pdo_mysql`, `intl`, `zip`, `mbstring` (в панели TimeWeb версия и расширения PHP выбираются в настройках сайта).
 
 ### Шаг 1. Резервные копии (обязательно)
 1. В панели хостинга/phpMyAdmin экспортируйте старую базу (`.sql`).
@@ -133,24 +130,30 @@ APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://cosmobeauty.moscow
 
-DB_CONNECTION=sqlite
-SESSION_DRIVER=file
-CACHE_STORE=file
-QUEUE_CONNECTION=sync
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=имя_базы
+DB_USERNAME=пользователь
+DB_PASSWORD=пароль
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
 ```
-Создайте базу и администратора:
+Создайте локальную пустую базу MySQL, укажите её параметры в `.env`, затем создайте таблицы и администратора:
 ```sh
-New-Item database/database.sqlite      # Windows; macOS/Linux: touch database/database.sqlite
 php artisan migrate --seed
 php artisan make:filament-user
 ```
-Заполните сайт через `php artisan serve` и `/admin` (см. раздел 3). Всё, что внесёте, попадёт в `database/database.sqlite`.
+Заполните сайт через `php artisan serve` и `/admin` (см. раздел 3). Экспортируйте базу через `mysqldump` или phpMyAdmin и импортируйте её в отдельную базу на хостинге. В серверном `.env` укажите параметры базы хостинга.
+
+Если есть SSH, вместо переноса дампа можно настроить `.env` на сервере и выполнить `php artisan migrate --force --seed`, затем `php artisan make:filament-user`.
 
 ### Шаг 3. Загрузка по FTP
-Загрузите **всю папку проекта** (включая `vendor/`, `public/build/`, `public/images/`, `database/database.sqlite`, `.env`) в новую папку рядом со старым сайтом, например `cosmobeauty_new/`. Папки `node_modules/`, `legacy/`, `tests/`, `.git/` загружать не нужно.
+Загрузите **всю папку проекта** (включая `vendor/`, `public/build/`, `public/images/` и серверный `.env`) в новую папку рядом со старым сайтом, например `cosmobeauty_new/`. Папки `node_modules/`, `legacy/`, `.git/` загружать не нужно.
 
 ### Шаг 4. Права
-Папкам `storage/`, `bootstrap/cache/`, `database/` (и файлу `database.sqlite`), `public/images/uploads/` нужны права на запись (chmod 775 или 777, если хостинг не принимает 775).
+Папкам `storage/`, `bootstrap/cache/`, `public/images/uploads/` нужны права на запись.
 
 ### Шаг 5. Подключение домена
 **Вариант 1 (лучший):** в панели хостинга для домена укажите директорию сайта `cosmobeauty_new/public`.
@@ -174,42 +177,23 @@ php artisan make:filament-user
 - `/sitemap.xml` открывается. Отправьте его в Яндекс.Вебмастер и Google Search Console.
 
 ### Шаг 7. Безопасность
-- Смените пароль старой MySQL-базы: старый (`ElzaCosmo2022`) остался в истории git.
-- Убедитесь, что `.env`, `database/database.sqlite` не открываются из браузера (`https://домен/.env` должен давать 404; для этого директория сайта должна быть именно `public/`).
+- Смените пароль старой MySQL-базы, если он остался в истории git.
+- Убедитесь, что `.env` не открывается из браузера (`https://домен/.env` должен давать 404; для этого директория сайта должна быть именно `public/`).
 - Сложный пароль администратора, `APP_DEBUG=false`.
 
-## 6. Публикация на хостинг с MySQL (альтернатива)
-
-Если важно хранить данные в MySQL.
-
-1. Создайте на хостинге новую пустую базу (или используйте старую: новые таблицы создаются рядом и со старыми не конфликтуют, но если в базе уже есть таблица `users`, миграция упадёт, тогда создайте отдельную базу).
-2. В `.env` укажите:
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=localhost
-   DB_DATABASE=...
-   DB_USERNAME=...
-   DB_PASSWORD=...
-   SESSION_DRIVER=database
-   CACHE_STORE=database
-   QUEUE_CONNECTION=database
-   ```
-3. **Есть SSH:** на сервере `composer install --no-dev --optimize-autoloader`, `php artisan key:generate`, `php artisan migrate --force --seed`, `php artisan make:filament-user`, `php artisan optimize`. `public/build` соберите локально и загрузите.
-4. **Нет SSH:** поднимите локальный MySQL, пропишите его в `.env`, выполните `migrate --seed`, `make:filament-user`, заполните сайт. Экспортируйте базу (`mysqldump` или phpMyAdmin → Экспорт) и импортируйте на хостинге через phpMyAdmin. В `.env` на хостинге укажите данные боевой базы. Остальные шаги (FTP, права, домен, проверка) как в разделе 5.
-
-## 7. Обновление, резервные копии, откат
+## 6. Обновление, резервные копии, откат
 
 **Резервная копия (делайте регулярно):**
-- SQLite: файл `database/database.sqlite`
+- Дамп базы MySQL (`mysqldump` или экспорт через phpMyAdmin)
 - Папка `public/images/uploads/`
 - Файл `.env`
 
 **Обновление сайта (с SSH):** `git pull`, `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force`, `php artisan optimize:clear && php artisan optimize`.
-**Обновление без SSH:** соберите локально (`composer install --no-dev`, `npm run build`) и перезалейте изменённые файлы по FTP, не затирая `.env`, `database.sqlite` и `public/images/uploads/`.
+**Обновление без SSH:** соберите локально (`composer install --no-dev`, `npm run build`) и перезалейте изменённые файлы по FTP, не затирая `.env` и `public/images/uploads/`. Миграции БД применяйте отдельно.
 
 **Откат:** верните в панели хостинга прежнюю директорию сайта (старый сайт). Старая база не менялась, так что ничего не потеряно.
 
-## 8. Структура проекта и разработка
+## 7. Структура проекта и разработка
 
 ```
 app/Models/               Category, Procedure, Price, Booking, Setting, User
@@ -224,26 +208,23 @@ resources/css/app.css     стили (цвета и шрифты в блоке @
 routes/web.php            маршруты и 301-редиректы со старых *.php
 public/images/            изображения (загрузки: public/images/uploads)
 legacy/                   старый сайт
-tests/Feature/            автотесты
 ```
 
 ```sh
-php artisan test     # тесты
 npm run dev          # стили на лету
 vendor/bin/pint      # форматирование PHP
 ```
 После изменения стилей нужен `npm run build`.
 
-## 9. Частые проблемы
+## 8. Частые проблемы
 
 | Проблема | Решение |
 |---|---|
-| `could not find driver` | Включите `pdo_sqlite` и `sqlite3` (для MySQL: `pdo_mysql`) в `php.ini` |
+| `could not find driver` | Включите `pdo_mysql` в `php.ini` |
 | `composer install` просит `ext-intl` / `ext-zip` | Включите расширения в `php.ini` |
-| `touch` не найден (Windows) | `New-Item database/database.sqlite` |
 | Нет стилей | `npm run build` и загрузите `public/build` |
 | Белый экран / ошибка 500 на хостинге | Права на `storage/` и `bootstrap/cache/`; проверьте `storage/logs/laravel.log`; версию PHP |
-| `attempt to write a readonly database` | Права на запись для `database/` и `database.sqlite` |
+| Ошибка подключения к MySQL | Проверьте запуск MySQL, параметры `DB_*` и права пользователя на базу |
 | Не загружается фото | Права на `public/images/uploads/`, лимит `upload_max_filesize` |
 | Изменения в админке не видны | `php artisan optimize:clear` (или удалите файлы из `bootstrap/cache/`, кроме `.gitignore`) |
 | `/.env` открывается в браузере | Директория сайта не `public/`: срочно исправьте (раздел 5, шаг 5) |

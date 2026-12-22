@@ -47,6 +47,8 @@ class SiteSettings extends Page
             Section::make('Контакты')->columns(2)->schema([
                 TextInput::make('phone')->label('Телефон для ссылки')->required()->helperText('Формат +79153401720'),
                 TextInput::make('phone_display')->label('Телефон для показа')->required()->helperText('Например: +7 915 340 17 20'),
+                TextInput::make('telegram')->label('Ссылка Telegram')->url(),
+                TextInput::make('max')->label('Ссылка MAX')->url(),
                 TextInput::make('whatsapp')->label('Ссылка WhatsApp')->url(),
                 TextInput::make('instagram')->label('Ссылка Instagram')->url(),
                 TextInput::make('instagram_handle')->label('Имя в Instagram')->helperText('Например: @elza.cosmetolog'),
