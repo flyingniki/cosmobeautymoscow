@@ -51,6 +51,8 @@ class ProceduresRelationManager extends RelationManager
                 TextColumn::make('title')->label('Название')->searchable(),
                 IconColumn::make('is_published')->label('На сайте')->boolean(),
             ])
+            ->emptyStateHeading('Процедур пока нет')
+            ->emptyStateDescription('Добавьте первую процедуру, чтобы она появилась на странице раздела.')
             ->headerActions([CreateAction::make()])
             ->recordActions([EditAction::make(), DeleteAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
