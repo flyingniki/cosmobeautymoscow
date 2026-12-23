@@ -27,6 +27,9 @@
         <div class="hidden items-center gap-4 lg:flex">
             <a href="tel:{{ $site->phone }}" class="text-sm font-medium">{{ $site->phone_display }}</a>
             <a href="{{ route('home') }}#booking" class="btn btn-primary">Записаться</a>
+            @auth
+                <a href="{{ url('/admin') }}" class="text-sm font-medium hover:text-gold">Управление сайтом</a>
+            @endauth
         </div>
 
         <button id="menu-toggle" type="button" class="p-2 lg:hidden" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu">
@@ -39,6 +42,9 @@
             <li><a href="{{ route('home') }}" class="block py-2">Главная</a></li>
             <li><a href="{{ route('price') }}" class="block py-2">Цены</a></li>
             <li><a href="{{ route('contacts') }}" class="block py-2">Контакты</a></li>
+            @auth
+                <li><a href="{{ url('/admin') }}" class="block py-2 font-medium text-gold-dark">Управление сайтом</a></li>
+            @endauth
             <li class="pt-2 text-xs uppercase tracking-widest text-gold">Процедуры</li>
             @foreach ($categories as $c)
                 <li><a href="{{ route('procedures.show', $c) }}" class="block py-2 pl-3">{{ $c->title }}</a></li>

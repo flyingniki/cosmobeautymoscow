@@ -1,6 +1,6 @@
 <x-layouts.app
     :title="$category->meta_title ?: $category->title"
-    :description="$category->meta_description ?: $category->intro"
+    :description="$category->meta_description ?: strip_tags($category->intro ?? '')"
     :og-image="$category->image_url">
 
     <section class="mx-auto max-w-5xl px-4 pb-5 pt-12 text-center sm:px-6 sm:pt-16">
@@ -9,7 +9,7 @@
         </nav>
         <h1 class="mx-auto mt-5 max-w-4xl text-4xl leading-tight text-moss sm:text-5xl lg:text-6xl">{{ $category->title }}</h1>
         @if ($category->intro)
-            <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink/70 sm:text-lg">{{ $category->intro }}</p>
+            <div class="prose-content mx-auto mt-5 max-w-2xl text-base text-ink/70 sm:text-lg">{!! str($category->intro)->sanitizeHtml() !!}</div>
         @endif
     </section>
 
@@ -22,7 +22,7 @@
                 @endif
                 <div class="{{ $procedure->image_url ? 'min-w-0' : 'mx-auto w-full max-w-3xl' }}">
                     <h2 class="max-w-2xl text-2xl leading-snug text-moss sm:text-3xl">{{ $procedure->title }}</h2>
-                    <div class="prose-content mt-6">{!! $procedure->description !!}</div>
+                    <div class="prose-content mt-6">{!! str($procedure->description)->sanitizeHtml() !!}</div>
                     <a href="{{ route('procedures.show', $category) }}#booking" class="btn btn-primary mt-7">Записаться</a>
                 </div>
             </article>
@@ -31,7 +31,7 @@
         @if ($category->contraindications)
             <aside class="rounded-[2rem] border border-nude/60 bg-sand/60 p-6 sm:p-10">
                 <h2 class="mb-5 text-2xl text-moss sm:text-3xl">Противопоказания</h2>
-                <div class="prose-content prose-contraindications">{!! $category->contraindications !!}</div>
+                <div class="prose-content prose-contraindications">{!! str($category->contraindications)->sanitizeHtml() !!}</div>
             </aside>
         @endif
     </div>

@@ -30,7 +30,9 @@ class ProceduresRelationManager extends RelationManager
     {
         return $schema->components([
             TextInput::make('title')->label('Название')->required()->maxLength(255)->columnSpanFull(),
-            RichEditor::make('description')->label('Описание')->columnSpanFull(),
+            RichEditor::make('description')->label('Описание')
+                ->helperText('Используйте панель форматирования над полем — оформление сохранится.')
+                ->columnSpanFull(),
             FileUpload::make('image')->label('Фото')->image()->disk('site')->directory('images/uploads')
                 ->imageEditor()->maxSize(4096),
             TextInput::make('sort_order')->label('Порядок')->numeric()->default(0),

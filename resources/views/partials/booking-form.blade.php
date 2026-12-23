@@ -2,7 +2,7 @@
 <section id="booking" class="mx-auto max-w-3xl scroll-mt-24 px-4 sm:px-6">
     <div class="rounded-[2rem] border border-nude/50 bg-sand/80 p-6 sm:p-12">
         <h2 class="text-center text-3xl leading-tight text-moss sm:text-4xl">{{ $site->booking_title }}</h2>
-        <p class="mx-auto mt-4 max-w-md text-center text-sm leading-relaxed text-ink/70 sm:text-base">{{ $site->booking_text }}</p>
+        <div class="prose-content mx-auto mt-4 max-w-md text-center text-sm text-ink/70 sm:text-base">{!! str($site->booking_text)->sanitizeHtml() !!}</div>
 
         @if (session('booking_sent'))
             <p class="mt-8 rounded-xl bg-white p-4 text-center text-moss" role="status">Спасибо! Заявка отправлена, я скоро с вами свяжусь.</p>

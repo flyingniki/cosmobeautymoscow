@@ -10,6 +10,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -27,7 +28,11 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Косметолог · Админка')
+            ->brandName('Косметолог · Панель управления')
+            ->renderHook(
+                PanelsRenderHook::TOPBAR_END,
+                fn () => view('filament.partials.site-link'),
+            )
             ->favicon(asset('favicon.ico'))
             ->colors([
                 'primary' => Color::hex('#b08d57'),

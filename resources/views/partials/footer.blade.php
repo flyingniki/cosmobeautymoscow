@@ -2,7 +2,7 @@
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
         <div>
             <p class="font-serif text-2xl text-cream">{{ $site->site_name }}</p>
-            <p class="mt-3 text-sm text-cream/70">{{ $site->footer_text }}</p>
+            <div class="site-footer-copy prose-content mt-3 text-sm text-cream/70">{!! str($site->footer_text)->sanitizeHtml() !!}</div>
         </div>
         <div class="text-sm">
             <p class="mb-3 text-xs uppercase tracking-widest text-gold">Навигация</p>

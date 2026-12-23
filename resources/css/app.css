@@ -76,6 +76,30 @@
         margin: 0 0 1.1em;
     }
 
+    .prose-content :is(b, strong) {
+        font-weight: 600;
+    }
+
+    .prose-content :is(i, em) {
+        font-style: italic;
+    }
+
+    .prose-content u {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .prose-content s {
+        text-decoration: line-through;
+    }
+
+    .prose-content blockquote {
+        margin: 1.2em 0;
+        border-left: 3px solid var(--color-gold);
+        padding-left: 1em;
+        color: var(--color-moss);
+    }
+
     .prose-content > :last-child {
         margin-bottom: 0;
     }
@@ -127,6 +151,14 @@
         color: var(--color-moss);
         text-decoration: underline;
         text-underline-offset: 0.2em;
+    }
+
+    .site-footer-copy {
+        color: var(--color-cream);
+    }
+
+    .site-footer-copy a {
+        color: var(--color-gold);
     }
 
     .prose-content .prose-label {

@@ -6,7 +6,7 @@
         <div>
             <p class="text-xs font-medium uppercase tracking-[0.24em] text-gold-dark">{{ $site->hero_eyebrow }}</p>
             <h1 class="mt-5 text-4xl leading-tight text-moss sm:text-5xl lg:text-6xl">{!! nl2br(e($site->hero_title)) !!}</h1>
-            <p class="mt-6 max-w-md text-lg leading-relaxed text-ink/70">{{ $site->hero_text }}</p>
+            <div class="prose-content mt-6 max-w-md text-lg text-ink/70">{!! str($site->hero_text)->sanitizeHtml() !!}</div>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="#booking" class="btn btn-primary">Записаться</a>
                 <a href="{{ route('price') }}" class="btn btn-outline">Цены</a>
@@ -24,7 +24,7 @@
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div class="mx-auto max-w-2xl text-center">
             <h2 class="text-3xl text-moss sm:text-4xl">{{ $site->procedures_title }}</h2>
-            <p class="mt-5 leading-relaxed text-ink/70 sm:text-lg">{{ $site->procedures_text }}</p>
+            <div class="prose-content mt-5 text-ink/70 sm:text-lg">{!! str($site->procedures_text)->sanitizeHtml() !!}</div>
         </div>
 
         <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -51,7 +51,7 @@
                     <div class="rounded-[1.75rem] border border-nude/40 bg-cream/90 p-8">
                         <span class="font-serif text-4xl text-gold">0{{ $i + 1 }}</span>
                         <h3 class="mt-4 text-xl text-moss">{{ $advantage['title'] }}</h3>
-                        <p class="mt-3 text-sm leading-[1.8] text-ink/70">{{ $advantage['text'] }}</p>
+                        <div class="prose-content mt-3 text-sm text-ink/70">{!! str($advantage['text'])->sanitizeHtml() !!}</div>
                     </div>
                 @endforeach
             </div>

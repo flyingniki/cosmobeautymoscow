@@ -1,11 +1,11 @@
 # Полная инструкция: сайт cosmobeauty.moscow
 
-Сайт: Laravel 13 + Filament 4 (админка) + Tailwind CSS 4.
+Сайт: Laravel 13 + Filament 4 (панель управления) + Tailwind CSS 4.
 
 ## Содержание
 1. [Требования](#1-требования)
 2. [Запуск на своём компьютере](#2-запуск-на-своём-компьютере)
-3. [Админка: как наполнить сайт](#3-админка-как-наполнить-сайт)
+3. [Панель управления: как наполнить сайт](#3-панель-управления-как-наполнить-сайт)
 4. [Начальные данные](#4-начальные-данные)
 5. [Публикация на хостинг с MySQL](#5-публикация-на-хостинг-с-mysql)
 6. [Обновление, резервные копии, откат](#6-обновление-резервные-копии-откат)
@@ -52,11 +52,11 @@ php artisan serve
 ```
 
 - Сайт: http://localhost:8000
-- Админка: http://localhost:8000/admin
+- Панель управления: http://localhost:8000/admin
 
 После `git pull`: `composer install`, `php artisan migrate`, `npm run build`.
 
-## 3. Админка: как наполнить сайт
+## 3. Панель управления: как наполнить сайт
 
 Вход: `/admin`. Забыли пароль: `php artisan make:filament-user` создаст нового администратора.
 
@@ -170,7 +170,7 @@ LOG_LEVEL=warning
 ```
 app/Models/               Category, Procedure, Price, Booking, Setting, User
 app/Http/Controllers/     страницы, форма записи, sitemap
-app/Filament/             админка (Resources, Pages/SiteSettings)
+app/Filament/             панель управления (Resources, Pages/SiteSettings)
 config/site.php           значения по умолчанию для «Настроек сайта»
 database/migrations/      структура БД
 database/seeders/         начальное содержимое
